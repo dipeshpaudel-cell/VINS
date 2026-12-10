@@ -1,0 +1,37 @@
+\noindent\textbf{Project 1: Aerodynamic Knowledge Management Agent (AD4P Knowledge Agent)}
+\begin{itemize}
+    \item \textbf{Architected} a LangGraph RAG agent on GCP Vertex AI (\texttt{gemini-3.5-flash}) unifying XML registries, \texttt{.dic} databanks, and manuals across 22 Airbus variants; achieved \textbf{98.8\% factual correctness} and \textbf{100\% tool-routing accuracy}.
+    \item \textbf{Engineered} pre-dispatch routing, tool deduplication, batched lookups, and prompt/KV caching; cut mean latency by \textbf{38\%} (\textbf{10.5\,s to 6.5\,s}), max latency by \textbf{59\%} (\textbf{28.4\,s}), and tokens by \textbf{11\%}.
+    \item \textbf{Implemented} deterministic regex guardrails, post-processing filters, and prompt-injection defenses enforcing verified \LaTeX{} and unit grounding; achieved \textbf{100\% pass rates} on injection (21/21) and multi-turn (15/15) tests.
+    \item \textbf{Built} a DeepEval LLM-as-a-judge + deterministic harness across 321 runs (107 cases $\times$ 3); raised headline pass rate from \textbf{83\% to 90\%} (\textbf{96\%} peak) at \textbf{$\sim$\$0.002--\$0.006/query}. 
+\end{itemize}
+
+
+
+
+
+
+
+
+\textbf{AD4P Aerodynamic Model Reconstitution \& Dual-Aircraft Comparison Engine}
+\begin{itemize}
+    \item Engineered an automated MathML-to-Python compilation pipeline (\texttt{xml.etree.ElementTree}, Python \texttt{ast}), enabling memoized, lazy-evaluated aerodynamic lift ($C_z$) and drag ($C_x$) reconstitution across 22 Airbus aircraft variants (A318--A380) in high-speed (\texttt{CONF=0}) and low-speed regimes by transpiling hierarchical \texttt{.model}, \texttt{.parameter}, \texttt{.label}, and \texttt{.constant} XML equation trees into executable \texttt{@cached\_property} engine classes.
+    \item Developed a multi-dimensional aerodynamic databank interpolation engine (NumPy, SciPy \texttt{RegularGridInterpolator}, \texttt{LinearNDInterpolator}, Qhull fallback), ensuring strict flight-envelope boundary clamping and categorical axis snapping across ASCII \texttt{.TAPE5} lookup tables and \texttt{.dic} dictionary definitions.
+    \item Implemented a multi-session full-stack simulation and comparison platform (FastAPI, Pydantic, Plotly.js), enabling simultaneous dual-aircraft and multi-databank polar sweeps, sub-model contribution breakdowns, and recursive dependency tree inspections across unified and variant-specific flight condition manifests.
+\end{itemize}
+
+
+
+
+
+\textbf{AD4P Reconstitution Agent (Compute Agent)}
+\begin{itemize}
+    \item \textbf{Architected} deterministic tool-calling agent in LangGraph and Vertex AI (Gemini) orchestrating 7 Pydantic v2 tools, achieving a 2-LLM-call compute budget and zero fabricated outputs across 751 validation points by implementing pre-execution provenance guards and post-execution numeric verification.
+    \item \textbf{Orchestrated} multi-agent task handoffs from the Knowledge Agent across 22 aircraft models, enabling 100\% (2,196/2,196) sub-model ID canonicalization and autonomous preset resolution via versioned \texttt{AgentPort}/\texttt{ComputeBackend} protocols, shared \texttt{TypedDict} state, and Python AST causal parameter tracking.
+    \item \textbf{Engineered} fault-tolerant streaming runtime passing 624 Pytest/Hypothesis tests and 100\% of a 61-case benchmark by decoupling dataset-referenced (\texttt{ds\_N}) Plotly artifacts over FastAPI SSE with bounded \texttt{Ledger} memory, idempotent call replay, and disconnect history repair.
+\end{itemize}
+
+
+
+
+
